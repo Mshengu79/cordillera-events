@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Cordillera Events Management</title>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-links">
+            <a href="index.html">Cordillera Events</a>
+            <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+            <ul>
+                <li> <a href="#Services"> Services </a></li>
+                <li> <a href="#about"> About Us </a> </li>
+                <!--<li> <a href="portfolio.html"> Portfolio </a> </li>-->
+                <li> <a href="#site-footer"> Contact</a> </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <section class="hero" aria-label="Main hero: elegant event table">
+            <picture>
+                <!-- Modern browsers that support webp -->
+                <!--<source srcset="hero-480.webp 480w, hero-768.webp 768w, hero-1365.webp 1365w, hero-1920.webp 1920w"
+                        sizes="(max-width: 600px) 100vw, (max-width: 1200px) 90vw, 1200px"
+                        type="image/webp"> -->
+                <!-- Fallback JPEGs -->
+                <!--<source srcset="hero-480.webp.jpg 480w, hero-768.jpg 768w, hero-1365.jpg 1365w, hero-1920.jpg 1920w"
+                        sizes="(max-width: 600px) 100vw, (max-width: 1200px) 90vw, 1200px"
+                        type="image/jpeg"> -->
+                <!-- Decorative img: alt="" because it's purely decorative (text lives in markup). -->
+                <img src="img/hero2.jpg" alt="hero-image" class="hero__img" />
+            </picture>
+
+            <!-- Overlay + content -->
+            <div class="hero__overlay" aria-hidden="true"></div>
+
+            <div class="hero__content">
+                <h1 class="hero__title">Cordillera Events Management</h1>
+                <p class="hero__subtitle">Giving the best view of beauty.</p>
+                <a class="hero__cta" href="portfolio.html">View our work</a>
+            </div>
+            </section>
+
+
+        <section id="Services" class="services">
+            <div class="container">
+              <!--  <header class="section-header">
+                    <h2 class="section-title">Services</h2> -->
+                </header>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <img src="img/matrim.jpg" alt="Wedding decor example" class="service-card__img">
+                        <div class="service-card__body">
+                            <h3>Weddings</h3>
+                            <p>Romantic floral arches, table styling, ceremony backdrops and customized color palettes.</p>
+                            <a href="#site-footer" class="btn small">Request Wedding Quote</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <img src="img/birthday-decoration-.webp" alt="Corporate event decor" class="service-card__img">
+                        <div class="service-card__body">
+                            <h3>Birthdays</h3>
+                            <p>Birthdays, anniversaries and themed celebrations with creative styling and attention to detail.</p>
+                            <a href="#site-footer" class="btn small">Request Party Quote</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <img src="img/corporate-event.jpg" alt="Party decor setup" class="service-card__img">
+                        <div class="service-card__body">
+                            <h3>Business Meetings</h3>
+                            <p>Branded stages, signage-friendly setups and elegant table arrangements for conferences and dinners.</p>
+                            <a href="#site-footer" class="btn small">Request Corporate Quote</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-us">
+            <div class="container about-inner">
+                <div class="about-media">
+                    <img src="img/example.jpg" alt="Cordillera Events team setting up an event" />
+                </div>
+                <div class="about-content">
+                    <h2>About Cordillera Events</h2>
+                    <p class="lede">Cordillera Events is a premier event management company dedicated to creating exceptional
+                        experiences across Eswatini. We specialize in three core service areas: elegant weddings, memorial birthday
+                        celebrations, and professional corporate events. Our mission is to transform your vision into reality while
+                        delivering unparalleled service quality and attention to detail.
+                    </p>
+
+                    <ul class="values-list">
+                        <li><strong>Attention to detail</strong> — Every napkin fold, floral placement and lighting cue is handled with care.</li>
+                        <li><strong>Personalized service</strong> — We tailor designs to your vision and budget.</li>
+                        <li><strong>Reliable delivery</strong> — On-time setup, thorough site checks, and professional teardown.</li>
+                    </ul>
+
+                    <div class="about-actions">
+                       <!-- <a class="btn" href="#contact">Book a Consultation</a> -->
+                        <a href="Cordillera_Events_Full_Business_Plan.pdf" class="btn btn-outline" download>
+                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download Services Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--<section id="Portfolio" class="portfolio">
+            <h1>Portfolio</h1>
+            <p>Check out our past events and projects.</p>
+        </section>-->
+
+    </main>
+
+    <footer id="site-footer" class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-brand">
+                <a href="index.html" class="footer-logo">Cordillera Events</a>
+                <p class="footer-desc">We create beautiful moments through events styling, decor rental and professional coordination.</p>
+            </div>
+
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#Services">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-contact">
+                <h4>Contact</h4>
+                <address>
+                    <p>
+                        <a href="tel:+26878426083" class="contact-link">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span> +268 78426083</span>
+                        </a>
+                        <br />
+                        <a href="tel:+26879976321" class="contact-link">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span> +268 79976321</span>
+                        </a>
+                    </p>
+
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Manzini, Eswatini</p>
+
+                    <p>
+                        <a href="https://www.instagram.com/cordillera._.events" target="_blank" rel="noopener noreferrer" class="social social-with-text" aria-label="Visit our Instagram">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            <span class="social-text">Cordillera Events</span>
+                        </a>
+                    </p>
+                </address>
+            </div>
+            
+
+        <div class="container footer-bottom">
+            <small>© <span id="footer-year"></span> Cordillera Events. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script>
+        // Set footer year dynamically
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+    </script>
+    <script>
+        // Mobile menu toggle
+        (function(){
+            const btn = document.querySelector('.nav-toggle');
+            const menu = document.querySelector('.nav-links ul');
+            btn && btn.addEventListener('click', function(){
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', String(!expanded));
+                menu.classList.toggle('open');
+            });
+        })();
+    </script>
+</body>
+</html>

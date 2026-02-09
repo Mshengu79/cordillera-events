@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Cordillera Events — Portfolio</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <nav class="nav-links">
+                <a href="index.html">Cordillera Events</a>
+                <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+                <ul>
+                    <li> <a href="index.html"> Home </a></li>
+                    <li> <a href="index.html#Services"> Services </a></li>
+                    <li> <a href="index.html#about"> About Us </a> </li>
+                    <li> <a href="index.html#site-footer"> Contact</a> </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="portfolio-page">
+            <header class="page-header">
+                <h1>Portfolio</h1>
+            </header>
+
+            <section id="weddings" class="portfolio-section">
+                <h2>Weddings</h2>
+                <div class="portfolio-grid">
+                    <figure class="portfolio-item"><img src="img/matrimony1.jpg" alt="Wedding reception with rustic decor" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/matrimony2.jpg" alt="Romantic wedding setup with candles" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/matrimony3.jpg" alt="Elegant bridal table" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/wedding1.jpg" alt="Wedding table closeup" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/decor1.jpg" alt="Ceremony decor" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/display1.jpg" alt="Floral centerpiece" loading="lazy"></figure>
+                </div>
+                <div class="slideshow-controls" style="display:none;">
+                    <button class="slideshow-prev" aria-label="Previous image">← Prev</button>
+                    <span class="slideshow-counter">1 / 6</span>
+                    <button class="slideshow-next" aria-label="Next image">Next →</button>
+                </div>
+            </section>
+
+            <section id="birthdays" class="portfolio-section">
+                <h2>Birthdays</h2>
+                <div class="portfolio-grid">
+                    <figure class="portfolio-item"><img src="img/birthday1.jpg" alt="Birthday party setup with balloons" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/tsembekile2.jpg" alt="Children's birthday themed decor" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/tsembekile3.jpg" alt="Elegant adult birthday table" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/day1.jpg" alt="Balloon arch" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/day2.jpg" alt="Themed party setup" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/spur.jpg" alt="Dessert table" loading="lazy"></figure>
+                </div>
+                <div class="slideshow-controls" style="display:none;">
+                    <button class="slideshow-prev" aria-label="Previous image">← Prev</button>
+                    <span class="slideshow-counter">1 / 6</span>
+                    <button class="slideshow-next" aria-label="Next image">Next →</button>
+                </div>
+            </section>
+
+            <section id="baby-showers" class="portfolio-section">
+                <h2>Baby Showers</h2>
+                <div class="portfolio-grid">
+                    <figure class="portfolio-item"><img src="img/decor01.webp" alt="Birthday party setup with balloons" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/decor02.webp" alt="Children's birthday themed decor" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/decor1.webp" alt="Elegant adult birthday table" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/decor2.webp" alt="Balloon arch" loading="lazy"></figure>
+                    <figure class="portfolio-item"><img src="img/final-decor.webp" alt="Themed party setup" loading="lazy"></figure>
+                </div>
+                <div class="slideshow-controls" style="display:none;">
+                    <button class="slideshow-prev" aria-label="Previous image">← Prev</button>
+                    <span class="slideshow-counter">1 / 6</span>
+                    <button class="slideshow-next" aria-label="Next image">Next →</button>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            // Mobile slideshow handler for portfolio sections
+            function initMobileSlideshow(){
+                if(window.innerWidth > 520) return; // Only on mobile
+                
+                const sections = document.querySelectorAll('.portfolio-section');
+                
+                sections.forEach(section => {
+                    const items = section.querySelectorAll('.portfolio-item');
+                    const controls = section.querySelector('.slideshow-controls');
+                    const prevBtn = controls.querySelector('.slideshow-prev');
+                    const nextBtn = controls.querySelector('.slideshow-next');
+                    const counter = controls.querySelector('.slideshow-counter');
+                    
+                    let currentIndex = 0;
+                    
+                    function updateSlideshow(){
+                        items.forEach(item => item.classList.remove('active'));
+                        items[currentIndex].classList.add('active');
+                        counter.textContent = `${currentIndex + 1} / ${items.length}`;
+                    }
+                    
+                    prevBtn.addEventListener('click', () => {
+                        currentIndex = (currentIndex - 1 + items.length) % items.length;
+                        updateSlideshow();
+                    });
+                    
+                    nextBtn.addEventListener('click', () => {
+                        currentIndex = (currentIndex + 1) % items.length;
+                        updateSlideshow();
+                    });
+                    
+                    // Show controls and initialize
+                    controls.style.display = 'flex';
+                    updateSlideshow();
+                });
+            }
+            
+            // Initialize on load and on resize
+            window.addEventListener('load', initMobileSlideshow);
+            window.addEventListener('resize', () => {
+                if(window.innerWidth <= 520){
+                    initMobileSlideshow();
+                }
+            });
+        </script>
+
+        <script>
+            // Lightbox slideshow for grid images
+            (function(){
+                const images = Array.from(document.querySelectorAll('.portfolio-item img'));
+                if(!images.length) return;
+
+                // build lightbox markup
+                const lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = `
+                    <div class="lightbox-content" role="dialog" aria-modal="true">
+                        <div class="lightbox-stage"><img src="" alt="" /></div>
+                        <div class="lightbox-controls">
+                            <div class="lightbox-meta"></div>
+                            <div>
+                                <button class="lightbox-button" data-prev>Prev</button>
+                                <button class="lightbox-button" data-next>Next</button>
+                                <button class="lightbox-close" aria-label="Close">Close</button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.body.appendChild(lb);
+
+                const stageImg = lb.querySelector('.lightbox-stage img');
+                const meta = lb.querySelector('.lightbox-meta');
+                const btnPrev = lb.querySelector('[data-prev]');
+                const btnNext = lb.querySelector('[data-next]');
+                const btnClose = lb.querySelector('.lightbox-close');
+
+                let currentIndex = 0;
+
+                function open(index){
+                    currentIndex = index;
+                    const img = images[currentIndex];
+                    stageImg.src = img.src;
+                    stageImg.alt = img.alt || '';
+                    meta.textContent = `${currentIndex+1} of ${images.length}`;
+                    lb.classList.add('open');
+                    lb.focus();
+                }
+
+                function close(){ lb.classList.remove('open'); stageImg.src = ''; }
+                function next(){ open((currentIndex+1) % images.length); }
+                function prev(){ open((currentIndex-1+images.length) % images.length); }
+
+                images.forEach((img,i)=> img.addEventListener('click', ()=> open(i)));
+                btnNext.addEventListener('click', next);
+                btnPrev.addEventListener('click', prev);
+                btnClose.addEventListener('click', close);
+
+                // keyboard and overlay
+                lb.addEventListener('click', (e)=>{ if(e.target === lb) close(); });
+                document.addEventListener('keydown', (e)=>{
+                    if(!lb.classList.contains('open')) return;
+                    if(e.key === 'Escape') close();
+                    if(e.key === 'ArrowRight') next();
+                    if(e.key === 'ArrowLeft') prev();
+                });
+            })();
+        </script>
+        <script>
+            // Mobile menu toggle (same behavior as index.html)
+            (function(){
+                const btn = document.querySelector('.nav-toggle');
+                const menu = document.querySelector('.nav-links ul');
+                btn && btn.addEventListener('click', function(){
+                    const expanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', String(!expanded));
+                    menu.classList.toggle('open');
+                });
+            })();
+        </script>
+    </body>
+</html>
